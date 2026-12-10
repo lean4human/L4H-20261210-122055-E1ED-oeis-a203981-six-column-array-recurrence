@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a(n)$, for each integer $n\\ge 1$, count the $(n+1)\\times6$ arrays defined below.",
+      "id": "array-size-and-count",
+      "lean_fragment": "noncomputable def Hardin203981.a (n : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter fun f : Fin (n + 1) × Fin 6 → Fin 3 =>\n    Hardin203981.defects ∅ (Hardin203981.betweenRowBonds 6)\n        (List.ofFn fun i j => f (i, j)) = 0 ∧\n    (@Hardin203981.Canonical (Fin (n + 1) × Fin 6)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 f)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The entries are in $\\{0,1,2\\}$.",
+      "id": "colour-alphabet",
+      "lean_fragment": "noncomputable def Hardin203981.a (n : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter fun f : Fin (n + 1) × Fin 6 → Fin 3 =>\n    Hardin203981.defects ∅ (Hardin203981.betweenRowBonds 6)\n        (List.ofFn fun i j => f (i, j)) = 0 ∧\n    (@Hardin203981.Canonical (Fin (n + 1) × Fin 6)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 f)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In every contiguous $2\\times2$ block, the two entries on the main diagonal differ and the two on the antidiagonal differ.",
+      "id": "diagonal-inequalities",
+      "lean_fragment": "def Hardin203981.bondDefects {q k : ℕ} (E : Finset (Fin k × Fin k))\n    (r t : Hardin203981.Row q k) : ℕ :=\n  (E.filter fun e => r e.1 = t e.2).card\n\ndef Hardin203981.tailDefects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    Hardin203981.Row q k → List (Hardin203981.Row q k) → ℕ\n  | _, [] => 0\n  | r, t :: ts =>\n      Hardin203981.bondDefects V r t + Hardin203981.bondDefects H t t +\n        Hardin203981.tailDefects H V t ts\n\ndef Hardin203981.defects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    List (Hardin203981.Row q k) → ℕ\n  | [] => 0\n  | r :: rs => Hardin203981.bondDefects H r r + Hardin203981.tailDefects H V r rs\n\n/-- Pairs of adjacent columns, oriented from the upper row to the lower row. -/\ndef Hardin203981.betweenRowBonds (k : ℕ) : Finset (Fin k × Fin k) :=\n  Finset.univ.filter fun e => e.2.val = e.1.val + 1 ∨ e.1.val = e.2.val + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "When the array is read row by row, from left to right within each row and from top to bottom, the distinct values first appear in increasing order starting at $0$. Equivalently, whenever a value $c$ occurs, every smaller nonnegative value has occurred at an earlier cell.",
+      "id": "row-major-appearance",
+      "lean_fragment": "def Hardin203981.Canonical {C : Type*} [LT C] {k : ℕ} (f : C → Fin k) : Prop :=\n  ∀ i b, b < f i → ∃ j, j < i ∧ f j = b\n\n/-- Count row-major canonical arrays with n+1 rows, six columns, and zero diagonal defects. -/\nnoncomputable def Hardin203981.a (n : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter fun f : Fin (n + 1) × Fin 6 → Fin 3 =>\n    Hardin203981.defects ∅ (Hardin203981.betweenRowBonds 6)\n        (List.ofFn fun i j => f (i, j)) = 0 ∧\n    (@Hardin203981.Canonical (Fin (n + 1) × Fin 6)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 f)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that, for every integer $n\\ge7$,",
+      "id": "universal-index-range",
+      "lean_fragment": "/-- OEIS A203981's recurrence at every published index with six predecessors. -/\ndef wishpool_target_prop : Prop :=\n  ∀ t : ℕ,\n    (Hardin203981.a (t + 7) : ℤ) =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The equality is over $\\mathbb{Z}$.",
+      "id": "integer-equality",
+      "lean_fragment": "  ∀ t : ℕ,\n    (Hardin203981.a (t + 7) : ℤ) =\n      25 * (Hardin203981.a (t + 6) : ℤ) - 45 * (Hardin203981.a (t + 5) : ℤ) -\n        963 * (Hardin203981.a (t + 4) : ℤ) + 2025 * (Hardin203981.a (t + 3) : ℤ) +\n        3645 * (Hardin203981.a (t + 2) : ℤ) - 6561 * (Hardin203981.a (t + 1) : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a(n)=25a(n-1)-45a(n-2)-963a(n-3)+2025a(n-4)+3645a(n-5)-6561a(n-6).$$",
+      "id": "six-term-recurrence",
+      "lean_fragment": "  ∀ t : ℕ,\n    (Hardin203981.a (t + 7) : ℤ) =\n      25 * (Hardin203981.a (t + 6) : ℤ) - 45 * (Hardin203981.a (t + 5) : ℤ) -\n        963 * (Hardin203981.a (t + 4) : ℤ) + 2025 * (Hardin203981.a (t + 3) : ℤ) +\n        3645 * (Hardin203981.a (t + 2) : ℤ) - 6561 * (Hardin203981.a (t + 1) : ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c6367333529193d6fe40f058e229132b5cbf59ed",
+  "reading": {
+    "en": {
+      "contribution": "The proposition formalizes the literal array count with both diagonal inequalities and the row-major first-appearance rule. It asks for the signed recurrence at every index with six published predecessors.",
+      "credit": "R. H. Hardin is credited for the OEIS entry dated 9 January 2012. The recurrence line carries no separate byline or date. The fixed TrureTuring declaration proves the registered recurrence.",
+      "motivation": "The recurrence would let the first six published values determine all subsequent counts of the canonical six-column arrays, explaining the pattern recorded in OEIS.",
+      "statement": "Let $a(n)$, for each integer $n\\ge 1$, count the $(n+1)\\times6$ arrays defined below. Prove that, for every integer $n\\ge7$,\n\n$$a(n)=25a(n-1)-45a(n-2)-963a(n-3)+2025a(n-4)+3645a(n-5)-6561a(n-6).$$",
+      "title": "The recurrence conjecture for OEIS A203981’s six-column arrays"
+    },
+    "zh": {
+      "contribution": "命题按两条对角线端点不等和行优先首次出现规则定义数组计数，并要求对每个有六个已公布前项的索引证明带符号的整数递推式。",
+      "credit": "OEIS 条目署名 R. H. Hardin，日期为 2012 年 1 月 9 日。递推公式行无单独署名或日期。登记递推式的证明见固定版本的 TrureTuring 声明。",
+      "motivation": "若递推式成立，数列公布的前六项便能确定其余六列规范数组的计数，也能解释 OEIS 记录的数值规律。",
+      "statement": "对每个整数 $n\\ge1$，令 $a(n)$ 计数满足下述条件的 $(n+1)\\times6$ 数组。证明对每个整数 $n\\ge7$，均有\n\n$$a(n)=25a(n-1)-45a(n-2)-963a(n-3)+2025a(n-4)+3645a(n-5)-6561a(n-6).$$",
+      "title": "OEIS A203981 六列数组的递推猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-122055-E1ED-oeis-a203981-six-column-array-recurrence",
+  "review_scope": {
+    "boundary_cases": "The first tested index is seven and its last lag is one. The finite grid has free edges, and diagonal checks use consecutive rows and columns inside the grid.",
+    "correspondence": {
+      "conclusion": "The asserted integer equality has lag coefficients 25, negative 45, negative 963, 2025, 3645 and negative 6561 at every index from seven onward.",
+      "correspondence": "The archive fixes the range n at least seven. The target uses n equal to t + 7, and the finite cardinality and integer casts preserve each term.",
+      "definitions": "The count is the size of the finite set of arrays on n + 1 rows and six columns with entries in Fin 3 that satisfy both diagonal inequalities and the global row-major canonical rule.",
+      "hypotheses": "Cell values are zero, one and two. Both diagonals of each contiguous block have distinct endpoints and new colours are introduced in consecutive ascending order in the row-major scan.",
+      "reviewer": "site-review-jF7Fg_0x-QhBXBxcIJJJ0lALtqDtCJw5co5rR2Xvwp8",
+      "scope": "The first FORMULA claim fixes width six and zero diagonal defects. The separate generating function and the archive follow-ups have their own statements and coordinates.",
+      "source_statement": "The first empirical FORMULA line of OEIS A203981 gives the six-term recurrence. The entry name defines the arrays, and OFFSET gives the first published index."
+    },
+    "dependencies": "The target imports Mathlib and defines the finite filtering predicates locally. A proof wrapper invokes the fixed TrureTuring theorem at the identical shifted index.",
+    "domains": "The published sequence uses positive integer indices. Every shifted argument of the natural parameter is at least one. Arrays take values in Fin 3, and arithmetic in the identity is over the integers.",
+    "nonvacuity": "The count is defined at every index in scope. Rows alternating all zero and all one starting with zero satisfy both array conditions. The natural parameter includes zero.",
+    "preparer": "site-publication-c6367333529193d6fe40f058e229132b5cbf59ed",
+    "reviewer": "site-review-jF7Fg_0x-QhBXBxcIJJJ0lALtqDtCJw5co5rR2Xvwp8",
+    "source_sha256": "a1f8706cbb6d288c4ad03cd8abdc6440cc1744f5924c5f402ffc742c62a80628",
+    "target_digest": "16340b8cdcd55d0113b22e93155645868d729c1f75a3142d10e833ed8a03ab52"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "A203981, FORMULA, first “Empirical” line. See the entry name for the array rule and OFFSET (1,1) for the published indices.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin is credited as the OEIS entry author. The first empirical formula is unsigned and undated in the supplied entry. TrureTuring proves the complete positive-index recurrence in HardinA203981Strip.result, as recorded in Blueprint Theorem 1.5 at the cited revision.",
+    "revision": "c6367333529193d6fe40f058e229132b5cbf59ed",
+    "sha256": "a1f8706cbb6d288c4ad03cd8abdc6440cc1744f5924c5f402ffc742c62a80628"
+  },
+  "source_digest": "a1f8706cbb6d288c4ad03cd8abdc6440cc1744f5924c5f402ffc742c62a80628",
+  "sources": {
+    "README.md": {
+      "sha256": "a1f8706cbb6d288c4ad03cd8abdc6440cc1744f5924c5f402ffc742c62a80628"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev Hardin203981.Row (q k : ℕ) := Fin k → Fin q\n\n/-- Count equal pairs of entries along the specified bonds. -/\ndef Hardin203981.bondDefects {q k : ℕ} (E : Finset (Fin k × Fin k))\n    (r t : Hardin203981.Row q k) : ℕ :=\n  (E.filter fun e => r e.1 = t e.2).card\n\ndef Hardin203981.tailDefects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    Hardin203981.Row q k → List (Hardin203981.Row q k) → ℕ\n  | _, [] => 0\n  | r, t :: ts =>\n      Hardin203981.bondDefects V r t + Hardin203981.bondDefects H t t +\n        Hardin203981.tailDefects H V t ts\n\ndef Hardin203981.defects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    List (Hardin203981.Row q k) → ℕ\n  | [] => 0\n  | r :: rs => Hardin203981.bondDefects H r r + Hardin203981.tailDefects H V r rs\n\n/-- Pairs of adjacent columns, oriented from the upper row to the lower row. -/\ndef Hardin203981.betweenRowBonds (k : ℕ) : Finset (Fin k × Fin k) :=\n  Finset.univ.filter fun e => e.2.val = e.1.val + 1 ∨ e.1.val = e.2.val + 1\n\n/-- Each smaller colour must have appeared at an earlier cell. -/\ndef Hardin203981.Canonical {C : Type*} [LT C] {k : ℕ} (f : C → Fin k) : Prop :=\n  ∀ i b, b < f i → ∃ j, j < i ∧ f j = b\n\n/-- Count row-major canonical arrays with n+1 rows, six columns, and zero diagonal defects. -/\nnoncomputable def Hardin203981.a (n : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter fun f : Fin (n + 1) × Fin 6 → Fin 3 =>\n    Hardin203981.defects ∅ (Hardin203981.betweenRowBonds 6)\n        (List.ofFn fun i j => f (i, j)) = 0 ∧\n    (@Hardin203981.Canonical (Fin (n + 1) × Fin 6)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 f)).card\n\n/-- OEIS A203981's recurrence at every published index with six predecessors. -/\ndef wishpool_target_prop : Prop :=\n  ∀ t : ℕ,\n    (Hardin203981.a (t + 7) : ℤ) =\n      25 * (Hardin203981.a (t + 6) : ℤ) - 45 * (Hardin203981.a (t + 5) : ℤ) -\n        963 * (Hardin203981.a (t + 4) : ℤ) + 2025 * (Hardin203981.a (t + 3) : ℤ) +\n        3645 * (Hardin203981.a (t + 2) : ℤ) - 6561 * (Hardin203981.a (t + 1) : ℤ)\n",
+    "state": "preparing",
+    "target_digest": "16340b8cdcd55d0113b22e93155645868d729c1f75a3142d10e833ed8a03ab52"
+  },
+  "target_id": "proposition"
+}

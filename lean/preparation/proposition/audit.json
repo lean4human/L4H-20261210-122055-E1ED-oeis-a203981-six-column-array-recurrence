@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first published index one gives two rows. The extra auxiliary count at zero is outside every index used in the recurrence.",
+      "clause": "array-size-and-count",
+      "conclusion": "The returned cardinality is the literal count for exactly n + 1 rows and six columns, matching the OEIS entry name.",
+      "definitions": "A function from Fin (n + 1) × Fin 6 to Fin 3 assigns one entry to each cell. The filtered finite universe counts each eligible function once.",
+      "dependencies": "Mathlib finite function types and Finset.univ provide the universe, and the cardinality operation returns a natural count.",
+      "hypotheses": "Hardin203981.a filters the universe by the conjunction of zero diagonal defects and the row-major colour predicate.",
+      "nonvacuity": "For each n at least one, alternating constant zero and constant one rows starting with zero gives an eligible array.",
+      "quantifiers": "For each integer n at least one the count ranges over every function on the stated finite grid. All instances of the recurrence use such indices.",
+      "scope_and_credit": "The entry credited to R. H. Hardin defines the fixed-width six count. The grid dimensions are the same on both sides of every proof obligation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The value two is allowed and the value three is excluded. A valid array using only zero and one is counted.",
+      "clause": "colour-alphabet",
+      "conclusion": "A valid array draws its entries from the permitted alphabet. The codomain and filter allow an eligible array to omit some symbols.",
+      "definitions": "Fin 3 consists of the symbols with natural representatives zero, one and two, matching the stated alphabet.",
+      "dependencies": "The finite ordered type Fin 3 supplies both the alphabet and its order for the canonical rule.",
+      "hypotheses": "The codomain bounds individual cell values and passes those same values to both the diagonal and canonical predicates.",
+      "nonvacuity": "Alternating constant rows of zero and one use the permitted alphabet and meet both other counting constraints.",
+      "quantifiers": "The three-symbol alphabet applies to every cell of every array counted at each index.",
+      "scope_and_credit": "The available colours come from the OEIS entry name and are used throughout the frozen count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A width-six pair of rows has ten diagonal checks. Fin bounds ensure that checks stay within the strip at either side.",
+      "clause": "diagonal-inequalities",
+      "conclusion": "A sum of nonnegative defect counts vanishes exactly when every listed diagonal and antidiagonal has unequal endpoint values.",
+      "definitions": "betweenRowBonds contains both orientations of each adjacent column pair. bondDefects counts equal endpoints, and tailDefects accumulates consecutive-row defects.",
+      "dependencies": "List.ofFn gives the row list in order and tailDefects advances one row per step. The adjacent-column test uses natural successors.",
+      "hypotheses": "The filter at Target.lean lines 34–35 calls defects with no within-row bonds and requires the natural-valued defect sum to equal zero.",
+      "nonvacuity": "Rows constant in alternating different colours have zero diagonal defects for every consecutive pair.",
+      "quantifiers": "Both diagonal comparisons apply to each choice of two consecutive rows and two consecutive columns inside the grid.",
+      "scope_and_credit": "Both diagonal constraints follow from the OEIS entry name. The count permits arbitrary horizontal and vertical comparisons.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first cell must be zero. If two occurs it follows both smaller symbols, and it can be unused.",
+      "clause": "row-major-appearance",
+      "conclusion": "Every newly used symbol has all smaller symbols already present, so the first appearances form an initial segment of zero, one, two in order.",
+      "definitions": "The order pulled back through finProdFinEquiv ranks a cell at row i and column j by 6i + j. This is the manuscript traversal.",
+      "dependencies": "The linear order lift of the injective finProdFinEquiv ranking supplies the strict earlier-cell relation used by Canonical.",
+      "hypotheses": "The same candidate array must be canonical in this fixed row-major order and satisfy the zero-defect predicate.",
+      "nonvacuity": "Alternating constant rows starting at zero introduce zero in the first cell and one at the first cell of the next row.",
+      "quantifiers": "Canonical requires that for every cell i and every symbol b less than its value, there exists a strictly earlier cell with value b.",
+      "scope_and_credit": "The order belongs to the entry definition. It applies globally across the whole array, with the same cell order as the registered literal upstream count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t = 0 the tested index is seven and the predecessor indices are six through one. The immediately earlier tested index would need the unpublished index zero.",
+      "clause": "universal-index-range",
+      "conclusion": "The proposition asserts the equality at every registered index, in the direction of establishing the recurrence.",
+      "definitions": "The first index with six preceding published indices is seven because the first published index is one.",
+      "dependencies": "Natural addition in the reparameterization gives all seven indices directly and bypasses truncated natural subtraction in the index arithmetic.",
+      "hypotheses": "The only index restriction is n at least seven. Quantifying over natural t with this shift builds in exactly that restriction.",
+      "nonvacuity": "The domain includes t = 0 and is unbounded. The first instance compares defined counts at seven published indices.",
+      "quantifiers": "Each natural t determines n = t + 7, and every integer n at least seven is represented by exactly one natural t.",
+      "scope_and_credit": "OEIS OFFSET provides the start for the sequence. The archived registration at issue 32721 fixes the recurrence start because the empirical line leaves it implicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All six terms have the same signed arithmetic at the first admissible index, including the term at predecessor index one.",
+      "clause": "integer-equality",
+      "conclusion": "Integer subtraction retains the signed coefficients printed in the empirical formula and expresses the stated equality over the integers.",
+      "definitions": "The count a returns a natural number. Each of its seven values is explicitly cast to the integers before the recurrence arithmetic.",
+      "dependencies": "Natural-to-integer coercion and integer arithmetic come from Mathlib. The registered upstream theorem uses the same integer expression.",
+      "hypotheses": "The array conditions are internal to a. The equality requires no sign condition on the partial sums of its right-hand side.",
+      "nonvacuity": "Each finite valid index has a defined count and a defined integer cast, so every instance is an equality between actual values.",
+      "quantifiers": "The equality compares integers at every admissible index, with one instance for each natural parameter t.",
+      "scope_and_credit": "Integer arithmetic preserves the signs of the formula supplied by OEIS and explicitly specified by the frozen manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first instance uses index seven and the six published initial values. Each term has an index at least one.",
+      "clause": "six-term-recurrence",
+      "conclusion": "In lag order the signed coefficients are 25, negative 45, negative 963, 2025, 3645 and negative 6561.",
+      "definitions": "The same literal function a occurs at the leading index t + 7 and at the six lagged indices from t + 6 down to t + 1.",
+      "dependencies": "The target uses the definition of a and integer arithmetic. The wrapper rewrites each count and applies HardinA203981Strip.result at the same parameter.",
+      "hypotheses": "Each term uses the same admissibility predicates at its own array height. The identity is unconditional in the registered range.",
+      "nonvacuity": "A violated equality at even one valid index would refute the universal assertion. The statement concerns the actual finite counts.",
+      "quantifiers": "The equation is universal at n at least seven. The six lagged arguments run from n minus one through n minus six.",
+      "scope_and_credit": "The recurrence matches the unsigned first empirical FORMULA line. Hardin is credited for the entry and the proof is attributed to the later TrureTuring declaration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "565afb1124b5877671c609eafac6cbcc829f188d1c2a419cdd4d167fc1f39b07",
+  "repository": "lean4human/L4H-20261210-122055-E1ED-oeis-a203981-six-column-array-recurrence",
+  "reviewer_operation": "site-review-jF7Fg_0x-QhBXBxcIJJJ0lALtqDtCJw5co5rR2Xvwp8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The OEIS NAME, OFFSET, first FORMULA line and AUTHOR were checked against the frozen statement and archived registration. The seven clauses cover the array dimensions and literal count, alphabet, both diagonal exclusions, the global row-major canonical rule, the full registered index range, integer arithmetic, and all six signed terms. The shift t + 7 represents all admissible indices. The separate generating function and the archive follow-ups have distinct source coordinates and are outside this proposition.",
+  "source_digest": "a1f8706cbb6d288c4ad03cd8abdc6440cc1744f5924c5f402ffc742c62a80628",
+  "target_id": "proposition"
+}

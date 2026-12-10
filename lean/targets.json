@@ -24,6 +24,30 @@
           "value": "这条递推可由数列公布的前六项确定其后所有六列数组计数。也可将这些数组视为条带对角线图的正常三着色，按整个条带统一重标号后计数。"
         }
       },
+      "review": {
+        "boundary_cases": "The first tested index is seven and its last lag is one. The finite grid has free edges, and diagonal checks use consecutive rows and columns inside the grid.",
+        "correspondence": {
+          "conclusion": "The asserted integer equality has lag coefficients 25, negative 45, negative 963, 2025, 3645 and negative 6561 at every index from seven onward.",
+          "correspondence": "The archive fixes the range n at least seven. The target uses n equal to t + 7, and the finite cardinality and integer casts preserve each term.",
+          "definitions": "The count is the size of the finite set of arrays on n + 1 rows and six columns with entries in Fin 3 that satisfy both diagonal inequalities and the global row-major canonical rule.",
+          "hypotheses": "Cell values are zero, one and two. Both diagonals of each contiguous block have distinct endpoints and new colours are introduced in consecutive ascending order in the row-major scan.",
+          "reviewer": "site-review-jF7Fg_0x-QhBXBxcIJJJ0lALtqDtCJw5co5rR2Xvwp8",
+          "scope": "The first FORMULA claim fixes width six and zero diagonal defects. The separate generating function and the archive follow-ups have their own statements and coordinates.",
+          "source_statement": "The first empirical FORMULA line of OEIS A203981 gives the six-term recurrence. The entry name defines the arrays, and OFFSET gives the first published index."
+        },
+        "dependencies": "The target imports Mathlib and defines the finite filtering predicates locally. A proof wrapper invokes the fixed TrureTuring theorem at the identical shifted index.",
+        "domains": "The published sequence uses positive integer indices. Every shifted argument of the natural parameter is at least one. Arrays take values in Fin 3, and arithmetic in the identity is over the integers.",
+        "evidence": {
+          "audit_sha256": "c98020d1df5e44ce1e4e4421044fbd45fc0ecfc29dc44e6a74db5249e20561d6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "565afb1124b5877671c609eafac6cbcc829f188d1c2a419cdd4d167fc1f39b07"
+        },
+        "nonvacuity": "The count is defined at every index in scope. Rows alternating all zero and all one starting with zero satisfy both array conditions. The natural parameter includes zero.",
+        "preparer": "site-publication-c6367333529193d6fe40f058e229132b5cbf59ed",
+        "reviewer": "site-review-jF7Fg_0x-QhBXBxcIJJJ0lALtqDtCJw5co5rR2Xvwp8",
+        "source_sha256": "a1f8706cbb6d288c4ad03cd8abdc6440cc1744f5924c5f402ffc742c62a80628",
+        "target_digest": "16340b8cdcd55d0113b22e93155645868d729c1f75a3142d10e833ed8a03ab52"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "c6367333529193d6fe40f058e229132b5cbf59ed",
         "sha256": "a1f8706cbb6d288c4ad03cd8abdc6440cc1744f5924c5f402ffc742c62a80628"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "16340b8cdcd55d0113b22e93155645868d729c1f75a3142d10e833ed8a03ab52"
     }
   }

@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-122055-E1ED-oeis-a203981-six-column-array-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a(n)$, for each integer $n\\ge 1$, count the $(n+1)\\times6$ arrays defined below. Prove that, for every integer $n\\ge7$,\n\n$$a(n)=25a(n-1)-45a(n-2)-963a(n-3)+2025a(n-4)+3645a(n-5)-6561a(n-6).$$",
+          "title": "The recurrence conjecture for OEIS A203981’s six-column arrays",
+          "value": "The recurrence determines the six-column array counts from the first six published values. These arrays are also proper three-colourings of the diagonal graph of the strip, counted up to one global permutation of the colours."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge1$，令 $a(n)$ 计数满足下述条件的 $(n+1)\\times6$ 数组。证明对每个整数 $n\\ge7$，均有\n\n$$a(n)=25a(n-1)-45a(n-2)-963a(n-3)+2025a(n-4)+3645a(n-5)-6561a(n-6).$$",
+          "title": "OEIS A203981 六列数组的递推猜想",
+          "value": "这条递推可由数列公布的前六项确定其后所有六列数组计数。也可将这些数组视为条带对角线图的正常三着色，按整个条带统一重标号后计数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "A203981, FORMULA, first “Empirical” line. See the entry name for the array rule and OFFSET (1,1) for the published indices.",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin is credited as the OEIS entry author. The first empirical formula is unsigned and undated in the supplied entry. TrureTuring proves the complete positive-index recurrence in HardinA203981Strip.result, as recorded in Blueprint Theorem 1.5 at the cited revision.",
+        "revision": "c6367333529193d6fe40f058e229132b5cbf59ed",
+        "sha256": "a1f8706cbb6d288c4ad03cd8abdc6440cc1744f5924c5f402ffc742c62a80628"
+      },
+      "state": "preparing",
+      "target_digest": "16340b8cdcd55d0113b22e93155645868d729c1f75a3142d10e833ed8a03ab52"
+    }
+  }
 }

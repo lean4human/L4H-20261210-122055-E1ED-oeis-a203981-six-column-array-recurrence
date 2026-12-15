@@ -42,9 +42,11 @@ private theorem hardin203981_count_eq (n : ℕ) :
   apply congrArg Finset.card
   apply Finset.ext
   intro f
-  simp only [Finset.mem_filter, Finset.mem_univ, true_and,
-    hardin203981_bonds_eq, hardin203981_defects_eq,
-    Hardin203981.Canonical, HardinA233177Canonical.Canonical]
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+  apply and_congr
+  · rw [hardin203981_bonds_eq, hardin203981_defects_eq]
+  · unfold Hardin203981.Canonical HardinA233177Canonical.Canonical
+    constructor <;> intro h i b hb <;> exact h i b hb
 
 theorem wishpool_solution : wishpool_target_prop := by
   unfold wishpool_target_prop
